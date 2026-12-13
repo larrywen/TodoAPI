@@ -9,7 +9,7 @@ using Todo.Infrastructure.Persistence.Entities;
 
 namespace Todo.Infrastructure.Repository;
 
-internal class GenericRepository<TDomain, TEntity> : IGenericRepository<TDomain>
+public class GenericRepository<TDomain, TEntity> : IGenericRepository<TDomain>
     where TDomain : class
     where TEntity : class
 {
@@ -24,7 +24,7 @@ internal class GenericRepository<TDomain, TEntity> : IGenericRepository<TDomain>
     }
     public async Task AddAsync(TDomain domain)
     {
-        var entity = mapper.Map<TEntity>(domain);
+        var entity = mapper.Map<TEntity>(domain); // domain -> entity
         await todoAppDbContext.Set<TEntity>().AddAsync(entity);
     }
 
